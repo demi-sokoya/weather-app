@@ -4,7 +4,7 @@ import Navbar from "./components/Navbar";
 import CurrentWeather from "./components/CurrentWeather";
 import HourlyForecast from "./components/HourlyForecast";
 import DailyForecast from "./components/DailyForecast";
-import { Spacer, VStack, Box } from "@chakra-ui/react";
+import { Spacer, VStack, Box, Text } from "@chakra-ui/react";
 
 function App() {
 	const { useCurrentLocation, loading, error } = useTemp();
@@ -17,7 +17,9 @@ function App() {
 		<>
 			<Navbar />
 			<Box h="2rem" />
-			{!loading && error && <p>Error: {error}</p>}
+			<Text color="var(--weather-text-primary)">
+				{!loading && error && <p>Error: {error}</p>}
+			</Text>
 			<CurrentWeather />
 			<Box h="2rem" />
 			<HourlyForecast />
