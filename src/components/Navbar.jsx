@@ -2,10 +2,10 @@ import SearchBar from "./SearchBar";
 import Slider from "./Slider";
 import { MdOutlineMyLocation } from "react-icons/md";
 import { useTemp } from "../context/TempContext";
-import { HStack, Box, IconButton } from "@chakra-ui/react";
+import { HStack, Box, IconButton, Button } from "@chakra-ui/react";
 import { ColorModeButton } from "./ui/color-mode";
 
-const Navbar = () => {
+const Navbar = ({ mode, onToggleMode }) => {
 	const { useCurrentLocation } = useTemp();
 
 	return (
@@ -23,7 +23,16 @@ const Navbar = () => {
 							<MdOutlineMyLocation size={36} />
 						</IconButton>
 					</HStack>
-					<ColorModeButton />
+					<HStack>
+						<Button
+							onClick={onToggleMode}
+							rounded="full"
+							variant="plain"
+							style={{ backgroundColor: "var(--weather-input-bg)", color: "var(--weather-text-primary)", padding: "0 1rem" }}>
+							{mode === "game" ? "Weather" : "Play"}
+						</Button>
+						<ColorModeButton />
+					</HStack>
 				</HStack>
 			</Box>
 		</header>

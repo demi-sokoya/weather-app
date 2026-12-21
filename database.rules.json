@@ -1,0 +1,10 @@
+{
+	"rules": {
+		"rooms": {
+			"$code": {
+				".read": "auth != null",
+				".write": "auth != null && (!data.exists() || data.child('hostId').val() === auth.uid || data.child('guestId').val() === auth.uid || (!data.child('guestId').exists() && newData.child('guestId').val() === auth.uid))"
+			}
+		}
+	}
+}
