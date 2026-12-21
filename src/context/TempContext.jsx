@@ -2,6 +2,12 @@ import { createContext, useContext, useEffect, useState } from "react";
 
 const TempContext = createContext(null);
 
+const DEFAULT_LOCATION = {
+	cityName: "London",
+	countryName: "GB",
+	coords: { lat: 51.5074, lon: -0.1278 },
+};
+
 export const TempProvider = ({ children }) => {
 	const [unit, setUnit] = useState("C");
 	const [location, setLocation] = useState({
@@ -12,17 +18,30 @@ export const TempProvider = ({ children }) => {
 	const [weather, setWeather] = useState(null);
 	const [loading, setLoading] = useState(false);
 	const [error, setError] = useState(null);
+	const [notice, setNotice] = useState(null);
 
 	const toggleUnit = () => setUnit((u) => (u === "C" ? "F" : "C"));
 
 	const convert = (celsius) =>
 		unit === "C" ? Math.round(celsius) : Math.round((celsius * 9) / 5 + 32);
 
+	// Any explicit location choice (search, geolocate) clears the fallback notice.
+	const selectLocation = (next) => {
+		setNotice(null);
+		setLocation(next);
+	};
+
+	const fallbackToDefault = (reason) => {
+		setNotice(`${reason}. Showing ${DEFAULT_LOCATION.cityName}, UK instead.`);
+		setLocation({ ...DEFAULT_LOCATION });
+	};
+
 	const useCurrentLocation = () => {
 		if (!navigator.geolocation) {
-			setError("Geolocation not supported by this browser");
+			fallbackToDefault("Geolocation isn't supported by this browser");
 			return;
 		}
+		setNotice(null);
 		setLoading(true);
 		navigator.geolocation.getCurrentPosition(
 			({ coords: { latitude, longitude } }) => {
@@ -43,10 +62,7 @@ export const TempProvider = ({ children }) => {
 						});
 					});
 			},
-			() => {
-				setLoading(false);
-				setError("Location access denied");
-			},
+			() => fallbackToDefault("Location access denied"),
 		);
 	};
 
@@ -79,10 +95,11 @@ export const TempProvider = ({ children }) => {
 				convert,
 				weather,
 				location,
-				setLocation,
+				setLocation: selectLocation,
 				useCurrentLocation,
 				loading,
 				error,
+				notice,
 			}}>
 			{children}
 		</TempContext.Provider>

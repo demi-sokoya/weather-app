@@ -7,7 +7,7 @@ import DailyForecast from "./components/DailyForecast";
 import { Spacer, VStack, Box, Text } from "@chakra-ui/react";
 
 function App() {
-	const { useCurrentLocation, loading, error } = useTemp();
+	const { useCurrentLocation, loading, error, notice } = useTemp();
 
 	useEffect(() => {
 		useCurrentLocation();
@@ -20,6 +20,11 @@ function App() {
 			<Text color="var(--weather-text-primary)">
 				{!loading && error && <p>Error: {error}</p>}
 			</Text>
+			{notice && (
+				<Text className="weather-notice" role="status">
+					{notice}
+				</Text>
+			)}
 			<CurrentWeather />
 			<Box h="2rem" />
 			<HourlyForecast />
