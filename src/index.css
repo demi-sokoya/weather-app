@@ -400,3 +400,12 @@ body {
 		width: calc(100vw - 2rem);
 	}
 }
+
+.weather-notice {
+	background: var(--weather-input-bg);
+	color: var(--weather-text-secondary);
+	border-radius: 12px;
+	padding: 0.6rem 1rem;
+	margin-bottom: 1rem;
+	font-size: var(--weather-text-label-md-size);
+}
