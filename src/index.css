@@ -289,7 +289,11 @@ body {
 }
 
 .weather-daily-container {
-	justify-content: space-between;
+	display: grid;
+	/* minmax(0, 1fr) lets columns shrink below their content, so all 7 stay equal */
+	grid-template-columns: repeat(7, minmax(0, 1fr));
+	align-items: stretch; /* equal card heights */
+	gap: 0.75rem;
 	padding-bottom: 0.5rem;
 }
 
@@ -297,7 +301,8 @@ body {
 	background: var(--hero-background);
 	border-radius: 16px;
 	padding: 10px 8px;
-	flex: 1;
+	min-width: 0;
+	justify-content: space-between; /* keep day / icon / temps aligned across cards */
 }
 
 .weather-daily-day {
